@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0
+
+- New colors to match hostinpk.com, and the HostinPK logo with a link to the site.
+
 ## 2.0.0
 
 - Rewritten for CWP API v2. The module no longer reads the CWP database.

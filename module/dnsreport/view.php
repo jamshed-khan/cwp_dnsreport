@@ -1,17 +1,19 @@
 <div id="dnsreport">
   <header class="dr-top">
-    <div class="dr-brand">
-      <span class="dr-logo" aria-hidden="true">DNS</span>
-      <div>
-        <h1><?php echo $t('TITLE'); ?></h1>
-        <p><?php echo $t('LEAD'); ?></p>
-      </div>
+    <div class="dr-site">
+      <a href="https://hostinpk.com/" target="_blank" rel="noopener" title="HostinPK">
+        <img src="data:image/webp;base64,<?php echo preg_replace('/\s+/', '', file_get_contents(__DIR__ . '/assets/logo.b64')); ?>" width="268" height="100" alt="HostinPK web hosting, domains and VPS">
+      </a>
     </div>
-    <nav class="dr-tabs" role="tablist">
-      <button type="button" role="tab" data-tab="check"><?php echo $t('TAB_CHECK'); ?></button>
-      <button type="button" role="tab" data-tab="reports"><?php echo $t('TAB_REPORTS'); ?></button>
-      <button type="button" role="tab" data-tab="settings"><?php echo $t('TAB_SETTINGS'); ?></button>
-    </nav>
+    <div class="dr-hero">
+      <h1><?php echo $t('TITLE'); ?></h1>
+      <p><?php echo $t('LEAD'); ?></p>
+      <nav class="dr-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="check"><?php echo $t('TAB_CHECK'); ?></button>
+        <button type="button" role="tab" data-tab="reports"><?php echo $t('TAB_REPORTS'); ?></button>
+        <button type="button" role="tab" data-tab="settings"><?php echo $t('TAB_SETTINGS'); ?></button>
+      </nav>
+    </div>
   </header>
 
   <div class="dr-msg" id="dr-msg" role="status" hidden></div>
@@ -22,7 +24,7 @@
         <h2><?php echo $t('CONNECT_T'); ?></h2>
         <p><?php echo $t('CONNECT_D'); ?></p>
       </div>
-      <button type="button" class="dr-btn dr-red" data-go="settings"><?php echo $t('OPEN_SETTINGS'); ?></button>
+      <button type="button" class="dr-btn dr-pri" data-go="settings"><?php echo $t('OPEN_SETTINGS'); ?></button>
     </div>
     <form class="dr-card" id="dr-form">
       <h2><?php echo $t('WHAT'); ?></h2>
@@ -31,7 +33,7 @@
         <label><input type="checkbox" name="types[]" value="addon" checked><span><b><?php echo $t('ADDON'); ?></b><small><?php echo $t('ADDON_D'); ?></small></span></label>
         <label><input type="checkbox" name="types[]" value="subdomain"><span><b><?php echo $t('SUB'); ?></b><small><?php echo $t('SUB_D'); ?></small></span></label>
       </div>
-      <button type="submit" class="dr-btn dr-red" id="dr-run"><?php echo $t('RUN'); ?></button>
+      <button type="submit" class="dr-btn dr-pri" id="dr-run"><?php echo $t('RUN'); ?></button>
       <div class="dr-progress" id="dr-progress" hidden>
         <div class="dr-bar"><i id="dr-fill"></i></div>
         <span id="dr-ptext" aria-live="polite"></span>
@@ -85,7 +87,7 @@
         <label class="dr-f"><span><?php echo $t('EXTRA'); ?></span><input name="extra_ips"><small><?php echo $t('EXTRA_D'); ?></small></label>
       </div>
       <div class="dr-actions">
-        <button type="submit" class="dr-btn dr-red"><?php echo $t('SAVE'); ?></button>
+        <button type="submit" class="dr-btn dr-pri"><?php echo $t('SAVE'); ?></button>
         <button type="button" class="dr-btn dr-line" id="dr-test"><?php echo $t('TEST'); ?></button>
       </div>
     </form>
