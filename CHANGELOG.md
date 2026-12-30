@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.3
+
+- The HostinPK logo moved from the header to a new footer, with a short description and links to our services.
+
 ## 2.3.2
 
 - Looks for updates every hour instead of every six hours, also while the page stays open, so the "Update Available" button appears by itself.
@@ -31,6 +35,7 @@
 ## 2.0.0
 
 - Rewritten for CWP API v2. The module no longer reads the CWP database.
+- New design based on the CWP website.
 - DNS is checked against public resolvers, in parallel, instead of through `gethostbyname()`.
 - New AAAA, NS and MX records, Cloudflare detection, and warnings for partly wrong DNS.
 - Checks run in steps with progress, and respect the API rate limit.

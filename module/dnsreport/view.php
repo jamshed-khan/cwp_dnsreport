@@ -2,9 +2,6 @@
   <header class="dr-top">
     <div class="dr-hero">
       <div class="dr-head">
-        <a class="dr-logo" href="https://hostinpk.com/" target="_blank" rel="noopener" title="HostinPK">
-          <img src="data:image/webp;base64,<?php echo preg_replace('/\s+/', '', file_get_contents(__DIR__ . '/assets/logo.b64')); ?>" width="268" height="100" alt="HostinPK web hosting, domains and VPS">
-        </a>
         <div>
           <h1><?php echo $t('TITLE'); ?></h1>
           <p><?php echo $t('LEAD'); ?></p>
@@ -100,5 +97,39 @@
     </form>
   </section>
 
-  <footer class="dr-foot">DNS Report <?php echo htmlspecialchars(\CwpDnsReport\Config::VERSION); ?> &middot; <button type="button" class="dr-link" id="dr-ucheck"><?php echo $t('UPDATE_CHECK'); ?></button></footer>
+  <footer class="dr-foot">
+    <div class="dr-about">
+      <a class="dr-logo" href="https://hostinpk.com/" target="_blank" rel="noopener" title="HostinPK">
+        <img src="data:image/webp;base64,<?php echo preg_replace('/\s+/', '', file_get_contents(__DIR__ . '/assets/logo.b64')); ?>" width="268" height="100" alt="HostinPK">
+      </a>
+      <p>Web hosting, domains and VPS servers for small and medium-sized businesses since 2009, with free migration and 24/7 support.</p>
+    </div>
+<?php
+$dnsreportLinks = [
+    'Hosting on CWP' => [
+        'cwp-shared-hosting' => 'Shared hosting',
+        'cwp-wordpress-hosting' => 'WordPress hosting',
+        'cwp-reseller-hosting' => 'Reseller hosting',
+    ],
+    'Servers and domains' => [
+        'managed-vps-hosting' => 'Managed VPS',
+        'unmanaged-vps-hosting' => 'Unmanaged VPS',
+        'domains-pricing' => 'Domain pricing',
+    ],
+    'HostinPK' => [
+        'about-us' => 'About us',
+        'special-offers' => 'Special offers',
+        'contact-us' => 'Contact us',
+    ],
+];
+foreach ($dnsreportLinks as $heading => $links) {
+    echo '    <nav aria-label="' . $heading . '"><h3>' . $heading . '</h3><ul>';
+    foreach ($links as $slug => $label) {
+        echo '<li><a href="https://hostinpk.com/' . $slug . '/" target="_blank" rel="noopener">' . $label . '</a></li>';
+    }
+    echo "</ul></nav>\n";
+}
+?>
+    <div class="dr-ver">DNS Report <?php echo htmlspecialchars(\CwpDnsReport\Config::VERSION); ?> &middot; <button type="button" class="dr-link" id="dr-ucheck"><?php echo $t('UPDATE_CHECK'); ?></button></div>
+  </footer>
 </div>
