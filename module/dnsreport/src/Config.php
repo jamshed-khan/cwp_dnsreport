@@ -4,7 +4,7 @@ namespace CwpDnsReport;
 /** Settings stored in a root-only file outside the web root and outside the module folder. */
 class Config
 {
-    const VERSION = '2.3.0';
+    const VERSION = '2.3.1';
 
     private $dir;
     private $data;

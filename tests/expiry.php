@@ -38,6 +38,16 @@ $d = function ($s) {
 };
 check('date formats', array_map($d, ['2027-07-23T05:17:57Z', '2027-07-23', '2027.07.23', '20270723', '23-Jul-2027', '23 July 2027', '23/07/2027', '05/06/2027', '2027-02-31', 'soon']), ['2027-07-23', '2027-07-23', '2027-07-23', '2027-07-23', '2027-07-23', '2027-07-23', '2027-07-23', null, null, null]);
 check('last day still counts', Expiry::readWhois('Expiry Date: ' . gmdate('Y-m-d') . "\n")['state'], 'active');
+// layout of real PKNIC records
+$pknic = function ($d, $date) {
+    return "# WHOIS .PK Domains (PKNIC)\n\n    Domain: $d\n    Status: Domain is Registered\n    \n\n    Creation Date: 2000-10-18\n    Expiry Date: $date\n    Name Server: ns1.example.com\n    Name Server: \n\n";
+};
+foreach (['a.pk', 'a.com.pk', 'a.net.pk', 'a.org.pk', 'a.edu.pk', 'a.gov.pk', 'a.res.pk'] as $n) {
+    check("$n is registrable", Expiry::registrable("www.$n"), $n);
+    $w = Expiry::readWhois($pknic($n, '2099-10-18'));
+    check("$n active", [$w['state'], gmdate('Y-m-d', $w['expires'])], ['active', '2099-10-18']);
+    check("$n expired", Expiry::readWhois($pknic($n, '2026-01-02'))['state'], 'expired');
+}
 check('whois redemption', Expiry::readWhois("Registry Expiry Date: 2099-01-01T00:00:00Z\nDomain Status: redemptionPeriod https://icann.org/epp#redemptionPeriod\n")['state'], 'deleting');
 
 $opt = ['bootstrap' => 'https://127.0.0.1:' . ($base + 1) . '/dns.json', 'iana' => '127.0.0.1', 'whois_port' => $base + 2, 'verify' => false];

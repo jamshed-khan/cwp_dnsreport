@@ -13,7 +13,7 @@ class Expiry
     const BUDGET = 25; // seconds for one lookup() call
 
     /** Second-level labels under which country registries sell names, as in example.com.pk */
-    const SECOND_LEVEL = ['com', 'net', 'org', 'edu', 'gov', 'gob', 'gouv', 'mil', 'co', 'ac', 'ne', 'or', 'go', 'nom', 'info', 'biz', 'web', 'sch', 'id', 'me', 'ltd', 'plc', 'firm', 'gen', 'ind', 'fam', 'gok', 'gop', 'gos', 'gog', 'gon'];
+    const SECOND_LEVEL = ['com', 'net', 'org', 'edu', 'gov', 'gob', 'gouv', 'mil', 'co', 'ac', 'ne', 'or', 'go', 'nom', 'info', 'biz', 'web', 'sch', 'id', 'me', 'ltd', 'plc', 'firm', 'gen', 'ind', 'fam', 'gok', 'gop', 'gos', 'gog', 'gon', 'res'];
     const PRIVATE_ZONES = ['uk.com', 'us.com', 'eu.com', 'de.com', 'gb.net', 'uk.net', 'co.com', 'za.com', 'in.net', 'ru.com', 'sa.com', 'br.com', 'cn.com', 'jpn.com'];
 
     private $file;

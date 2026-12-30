@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.1
+
+- Expiry dates of .pk domains checked against real PKNIC records: .pk, .com.pk, .net.pk, .org.pk, .edu.pk and .gov.pk.
+- Support for .res.pk.
+
 ## 2.3.0
 
 - New "Expired" label for domains whose registration has run out, also when their DNS still works.
