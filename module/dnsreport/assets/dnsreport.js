@@ -226,8 +226,9 @@
   };
 
   // --- updates ------------------------------------------------------------
-  var update = null;
+  var update = null, checkedAt = 0, HOUR = 3600000;
   function checkUpdate(force) {
+    checkedAt = Date.now();
     return call({ do: 'update_check', force: force ? '1' : '0' }).then(function (r) {
       update = r;
       $('dr-update').hidden = !r.available;
@@ -235,6 +236,12 @@
       return r;
     });
   }
+  // Once an hour while the page is open, and when returning to the tab after longer than that.
+  function autoCheck() {
+    if (!document.hidden && !$('dr-update').disabled && Date.now() - checkedAt > HOUR) checkUpdate(false).catch(function () {});
+  }
+  setInterval(autoCheck, 60000);
+  document.addEventListener('visibilitychange', autoCheck);
   $('dr-ucheck').onclick = function () {
     var b = this;
     b.disabled = true;

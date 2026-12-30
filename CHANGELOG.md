@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.2
+
+- Looks for updates every hour instead of every six hours, also while the page stays open, so the "Update Available" button appears by itself.
+
 ## 2.3.1
 
 - Expiry dates of .pk domains checked against real PKNIC records: .pk, .com.pk, .net.pk, .org.pk, .edu.pk and .gov.pk.

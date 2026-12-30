@@ -12,7 +12,7 @@ class Updater
 {
     const REPO = 'https://github.com/jamshed-khan/cwp_dnsreport';
     const BRANCH = 'main';
-    const CACHE = 21600; // seconds between automatic checks
+    const CACHE = 3600; // seconds between automatic checks
 
     private $dataDir;
     private $repo;

@@ -47,7 +47,7 @@ The installer creates an API token with `accounts:read`, `domains:read` and `ser
 
 ## Update
 
-When GitHub has a newer version, an **Update Available** button appears in DNS Report. Click it, read what is new, and confirm. The module looks for updates every six hours; **Check for updates** at the bottom of the page looks right away.
+When GitHub has a newer version, an **Update Available** button appears in DNS Report. Click it, read what is new, and confirm. The module looks for updates every hour, when you open the page and while it stays open; **Check for updates** at the bottom of the page looks right away.
 
 The button needs a copy installed with `git clone`, as shown above. If the repository is private, git on the server also needs saved credentials for root.
 
