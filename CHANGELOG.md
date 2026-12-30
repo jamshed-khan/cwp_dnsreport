@@ -31,7 +31,6 @@
 ## 2.0.0
 
 - Rewritten for CWP API v2. The module no longer reads the CWP database.
-- New design based on the CWP website.
 - DNS is checked against public resolvers, in parallel, instead of through `gethostbyname()`.
 - New AAAA, NS and MX records, Cloudflare detection, and warnings for partly wrong DNS.
 - Checks run in steps with progress, and respect the API rate limit.
