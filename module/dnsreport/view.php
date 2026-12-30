@@ -1,13 +1,15 @@
 <div id="dnsreport">
   <header class="dr-top">
-    <div class="dr-site">
-      <a href="https://hostinpk.com/" target="_blank" rel="noopener" title="HostinPK">
-        <img src="data:image/webp;base64,<?php echo preg_replace('/\s+/', '', file_get_contents(__DIR__ . '/assets/logo.b64')); ?>" width="268" height="100" alt="HostinPK web hosting, domains and VPS">
-      </a>
-    </div>
     <div class="dr-hero">
-      <h1><?php echo $t('TITLE'); ?></h1>
-      <p><?php echo $t('LEAD'); ?></p>
+      <div class="dr-head">
+        <a class="dr-logo" href="https://hostinpk.com/" target="_blank" rel="noopener" title="HostinPK">
+          <img src="data:image/webp;base64,<?php echo preg_replace('/\s+/', '', file_get_contents(__DIR__ . '/assets/logo.b64')); ?>" width="268" height="100" alt="HostinPK web hosting, domains and VPS">
+        </a>
+        <div>
+          <h1><?php echo $t('TITLE'); ?></h1>
+          <p><?php echo $t('LEAD'); ?></p>
+        </div>
+      </div>
       <nav class="dr-tabs" role="tablist">
         <button type="button" role="tab" data-tab="check"><?php echo $t('TAB_CHECK'); ?></button>
         <button type="button" role="tab" data-tab="reports"><?php echo $t('TAB_REPORTS'); ?></button>

@@ -8,10 +8,12 @@ background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,-apple
 #dnsreport button{font-family:inherit;cursor:pointer}
 #dnsreport :focus-visible{outline:3px solid #7fb0f5;outline-offset:2px}
 #dnsreport .dr-top{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-#dnsreport .dr-site{padding:14px 28px}
-#dnsreport .dr-site a{display:inline-block;border-radius:8px}
-#dnsreport .dr-site img{display:block;height:58px;width:auto;border:0}
-#dnsreport .dr-hero{background:linear-gradient(#e3eeff,#f1f6ff);border-top:1px solid var(--line);padding:26px 28px 0}
+#dnsreport .dr-head{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap}
+#dnsreport .dr-head>div{flex:1 1 260px}
+#dnsreport .dr-logo{flex:none;display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+#dnsreport .dr-logo:hover{border-color:#9dbcf3}
+#dnsreport .dr-logo img{display:block;height:60px;width:auto;border:0}
+#dnsreport .dr-hero{background:linear-gradient(#e3eeff,#f1f6ff);padding:26px 28px 0}
 #dnsreport h1{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--text)}
 #dnsreport .dr-hero p{color:var(--muted);font-size:16px;margin-top:6px}
 #dnsreport .dr-tabs{display:flex;gap:4px;margin:20px 0 0 -16px;overflow-x:auto}
@@ -84,5 +86,5 @@ background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,-apple
 #dnsreport .dr-msg{margin-top:16px;border-radius:12px;padding:13px 18px;font-weight:500;background:#e0f5ea;color:#0c5a37}
 #dnsreport .dr-msg.bad{background:#fce4e6;color:#8d1320}
 #dnsreport .dr-foot{color:var(--muted);font-size:13px;margin-top:20px;text-align:center;background:none;position:static}
-@media(max-width:600px){#dnsreport{padding:12px}#dnsreport .dr-site{padding:12px 18px}#dnsreport .dr-site img{height:48px}#dnsreport .dr-hero{padding:20px 18px 0}#dnsreport .dr-card:not(.dr-flush){padding:18px}#dnsreport h1{font-size:25px}}
+@media(max-width:600px){#dnsreport{padding:12px}#dnsreport .dr-logo img{height:48px}#dnsreport .dr-hero{padding:20px 18px 0}#dnsreport .dr-card:not(.dr-flush){padding:18px}#dnsreport h1{font-size:25px}}
 @media(prefers-reduced-motion:reduce){#dnsreport .dr-bar i{transition:none}}

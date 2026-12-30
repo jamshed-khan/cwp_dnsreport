@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1
+
+- The logo now sits to the left of the DNS Report title.
+
 ## 2.1.0
 
 - New colors to match hostinpk.com, and the HostinPK logo with a link to the site.
