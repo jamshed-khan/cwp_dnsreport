@@ -16,10 +16,12 @@ class Checker
     private $resolver;
     private $serverIps;
     private $extraIps;
+    private $expiry;
 
-    public function __construct(Resolver $resolver, array $serverIps, array $extraIps)
+    public function __construct(Resolver $resolver, array $serverIps, array $extraIps, $expiry = null)
     {
         $this->resolver = $resolver;
+        $this->expiry = $expiry;
         $this->serverIps = array_map([self::class, 'norm'], $serverIps);
         $this->extraIps = array_map([self::class, 'norm'], $extraIps);
     }
@@ -42,6 +44,8 @@ class Checker
         }
         unset($it);
         $dns = $this->resolver->lookup($questions);
+        $names = array_map([Expiry::class, 'registrable'], array_column($items, 'ascii'));
+        $expiry = $this->expiry ? $this->expiry->lookup($names) : [];
         $none = ['rcode' => 'ok', 'values' => []];
         $rows = [];
         foreach ($items as $it) {
@@ -49,6 +53,8 @@ class Checker
             $a = $dns[$n . '|A'];
             $aaaa = $dns[$n . '|AAAA'];
             list($status, $note) = $this->judge($it['ip'], $a, $aaaa);
+            $reg = $expiry[Expiry::registrable($n)] ?? ['state' => 'unknown', 'expires' => null];
+            list($status, $note) = self::applyExpiry($reg, $status, $note, $a['rcode']);
             $rows[] = [
                 'username' => $it['username'],
                 'reseller' => $it['reseller'],
@@ -59,11 +65,30 @@ class Checker
                 'aaaa' => $aaaa['values'],
                 'ns' => ($dns[$n . '|NS'] ?? $none)['values'],
                 'mx' => ($dns[$n . '|MX'] ?? $none)['values'],
+                'expires' => $reg['expires'] ? gmdate('Y-m-d', $reg['expires']) : '',
                 'status' => $status,
                 'note' => $note,
             ];
         }
         return $rows;
+    }
+
+    /** An expired registration outranks the DNS result, because old records can keep working for weeks. */
+    public static function applyExpiry(array $reg, $status, $note, $rcode)
+    {
+        if ($reg['state'] === 'expired') {
+            return ['expired', 'Registration expired on ' . gmdate('j M Y', $reg['expires'])];
+        }
+        if ($reg['state'] === 'deleting') {
+            return ['expired', 'Registration expired, and the registry is about to delete it'];
+        }
+        if ($reg['state'] === 'none' && $rcode === 'nxdomain') {
+            return [$status, 'Not registered. It may have expired and been deleted'];
+        }
+        if ($reg['state'] === 'autorenew' && $note === '') {
+            return [$status, 'The registry renewed this domain automatically. Check that the renewal was paid'];
+        }
+        return [$status, $note];
     }
 
     /** @return array [status, note]; status is ok, proxied, warning, error or unknown */

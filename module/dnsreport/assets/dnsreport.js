@@ -2,7 +2,8 @@
   'use strict';
   var boot = window.DNSREPORT, root = document.getElementById('dnsreport');
   var $ = function (id) { return document.getElementById(id); };
-  var LABEL = { ok: 'OK', proxied: 'Cloudflare', warning: 'Warning', error: 'Problem', unknown: 'No answer' };
+  var LABEL = { ok: 'OK', proxied: 'Cloudflare', warning: 'Warning', error: 'Problem', expired: 'Expired', unknown: 'No answer' };
+  var STATUSES = ['expired', 'error', 'warning', 'unknown', 'proxied', 'ok']; // most urgent first
   var TYPE = { main: 'Main domain', addon: 'Addon domain', subdomain: 'Subdomain' };
   var PAGE = 200;
   var state = { reports: [], report: null, id: '', filter: '', q: '', shown: PAGE, job: null };
@@ -48,6 +49,7 @@
   }
   function fail(e) { msg(e.message, true); }
   function date(ts) { return new Date(ts * 1000).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }); }
+  function day(ymd) { return new Date(ymd + 'T00:00:00Z').toLocaleDateString([], { dateStyle: 'medium', timeZone: 'UTC' }); }
   function plural(n, w) { return n.toLocaleString() + ' ' + w + (n === 1 ? '' : 's'); }
 
   function show(view) {
@@ -69,7 +71,7 @@
       var row = el('div', 'dr-item'), info = el('div'), pills = el('div', 'dr-pills'), acts = el('div', 'dr-actions');
       info.appendChild(el('b', '', date(r.created)));
       info.appendChild(el('small', '', plural(r.summary.total, 'domain') + ' checked'));
-      ['error', 'warning', 'unknown', 'proxied', 'ok'].forEach(function (s) {
+      STATUSES.forEach(function (s) {
         if (r.summary[s]) pills.appendChild(el('span', 'dr-pill s-' + s, LABEL[s] + ' ' + r.summary[s]));
       });
       var open = el('button', 'dr-btn dr-line', 'View'), del = el('button', 'dr-btn dr-line', 'Delete');
@@ -93,8 +95,7 @@
   // --- one report ---------------------------------------------------------
   function openReport(id) {
     return call({ do: 'report', id: id }).then(function (r) {
-      var order = { error: 0, warning: 1, unknown: 2, proxied: 3, ok: 4 };
-      r.report.rows.sort(function (a, b) { return order[a.status] - order[b.status]; }); // problems first
+      r.report.rows.sort(function (a, b) { return STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status); });
       state.report = r.report; state.id = id; state.filter = ''; state.q = ''; state.shown = PAGE;
       $('dr-q').value = '';
       $('dr-rtitle').textContent = 'Report from ' + date(r.report.created);
@@ -105,8 +106,8 @@
   function filters() {
     var box = $('dr-filters'), s = state.report.summary;
     box.textContent = '';
-    [['', 'All domains', s.total]].concat(['error', 'warning', 'unknown', 'proxied', 'ok'].map(function (k) {
-      return [k, LABEL[k], s[k]];
+    [['', 'All domains', s.total]].concat(STATUSES.map(function (k) {
+      return [k, LABEL[k], s[k] || 0];
     })).forEach(function (f) {
       var b = el('button');
       b.type = 'button';
@@ -135,6 +136,9 @@
       a.href = 'http://' + encodeURI(r.domain) + '/'; a.target = '_blank'; a.rel = 'noopener noreferrer';
       c[1].appendChild(a);
       c[1].appendChild(el('small', '', TYPE[r.type] || r.type));
+      if (state.report.expiry && r.type !== 'subdomain' && r.status !== 'expired') {
+        c[1].appendChild(el('small', '', r.expires ? 'Expires ' + day(r.expires) : 'Expiry date not available'));
+      }
       c[2].appendChild(document.createTextNode(r.username));
       if (r.reseller) c[2].appendChild(el('small', '', r.reseller === 'Reseller' ? 'Reseller account' : 'Reseller: ' + r.reseller));
       c[3].appendChild(el('span', 'dr-mono', r.ip || 'Not set'));
@@ -182,12 +186,12 @@
   }
   $('dr-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
-    var types = [].map.call(this.querySelectorAll('input:checked'), function (i) { return i.value; });
+    var types = [].map.call(this.querySelectorAll('.dr-choices input:checked'), function (i) { return i.value; });
     if (!types.length) return msg('Choose at least one kind of domain.', true);
     msg('');
     busy(true);
     progress(0, 1, 'Reading the accounts…');
-    call({ do: 'start', types: types }).then(function (r) { state.job = r.job; return step(r.job); }).catch(stop);
+    call({ do: 'start', types: types, expiry: this.elements.expiry.checked ? '1' : '0' }).then(function (r) { state.job = r.job; return step(r.job); }).catch(stop);
   });
   $('dr-cancel').onclick = function () {
     var job = state.job;

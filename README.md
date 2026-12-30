@@ -7,6 +7,7 @@ An admin module for [Control Web Panel](https://control-webpanel.com/) that chec
 - Reads accounts, domains and server IPs through **CWP API v2**, with a read-only token
 - Checks main domains, addon domains and subdomains
 - Asks public DNS resolvers directly, so `/etc/hosts` and local zones cannot hide a problem
+- Finds domains whose registration has expired
 - Shows A, AAAA, NS and MX records, and recognises domains behind Cloudflare
 - Checks in small steps with a progress bar, so servers with many accounts do not time out
 - Saves reports that you can filter, search and download as CSV
@@ -17,12 +18,14 @@ An admin module for [Control Web Panel](https://control-webpanel.com/) that chec
 | Cloudflare | The domain is proxied by Cloudflare, so the origin is hidden |
 | Warning | Points to another IP of this server, only partly to this server, or its IPv6 address points elsewhere |
 | Problem | Does not exist, has no A record, or points to another server |
+| Expired | The registration has run out. This outranks the other labels, because old DNS records can keep working for weeks |
 | No answer | The DNS resolvers did not answer |
 
 ## Requirements
 
 - CWP with API v2 (`/scripts/cwp_api2` exists). It is part of CWP Free and CWPpro.
-- Outgoing UDP port 53. CSF allows it by default.
+- Outgoing UDP port 53 for DNS.
+- Outgoing TCP ports 443 and 43 for expiry dates (RDAP and WHOIS).
 
 Port 2304 does not have to be open in the firewall, because the module calls the API on the same server.
 
@@ -65,6 +68,14 @@ bash uninstall.sh          # keeps settings and reports
 bash uninstall.sh --purge  # deletes them too
 ```
 
+## Expiry dates
+
+The dates come from the public registries: RDAP where the domain ending supports it, WHOIS for the rest, such as `.pk`. For this the domain names are sent to those registries. Turn off **Find expired domains** on the check page if you do not want that.
+
+- Dates are cached for up to seven days, and results other than "active" for six hours.
+- Some registries limit requests or do not publish dates. The report then says "Expiry date not available", and the domain keeps its normal label.
+- Registries such as `.com` add a year by themselves on the expiry date, even when the renewal was not paid. In that period the module also asks the registrar.
+
 ## Server behind NAT
 
 CWP stores the private IP for each account, while DNS has the public one. Add the public IP under **Settings → Extra IP addresses**.
@@ -79,6 +90,7 @@ Servers install whatever is on `main` as root, so protect the GitHub account wit
 
 ```bash
 php tests/run.php
+php tests/expiry.php
 php tests/updater.php   # as root, needs git
 ```
 

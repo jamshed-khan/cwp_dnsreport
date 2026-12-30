@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0
+
+- New "Expired" label for domains whose registration has run out, also when their DNS still works.
+- Reports show the expiry date of each domain, also in the CSV file.
+- Domains that are not registered at all now say so.
+
 ## 2.2.0
 
 - New "Update Available" button. It appears when GitHub has a newer version, shows what is new, and installs it after you confirm.

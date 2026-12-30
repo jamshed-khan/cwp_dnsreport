@@ -39,6 +39,7 @@
         <label><input type="checkbox" name="types[]" value="addon" checked><span><b><?php echo $t('ADDON'); ?></b><small><?php echo $t('ADDON_D'); ?></small></span></label>
         <label><input type="checkbox" name="types[]" value="subdomain"><span><b><?php echo $t('SUB'); ?></b><small><?php echo $t('SUB_D'); ?></small></span></label>
       </div>
+      <label class="dr-opt"><input type="checkbox" name="expiry" value="1" checked><span><b><?php echo $t('EXPIRY'); ?></b><small><?php echo $t('EXPIRY_D'); ?></small></span></label>
       <button type="submit" class="dr-btn dr-pri" id="dr-run"><?php echo $t('RUN'); ?></button>
       <div class="dr-progress" id="dr-progress" hidden>
         <div class="dr-bar"><i id="dr-fill"></i></div>

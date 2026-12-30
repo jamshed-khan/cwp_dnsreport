@@ -7,19 +7,22 @@ class Handler
     const TYPES = ['main', 'addon', 'subdomain'];
     const STEP_ACCOUNTS = 10;
     const STEP_DOMAINS = 100;
+    const STEP_DOMAINS_EXPIRY = 25; // registries answer slowly
 
     private $cfg;
     private $reports;
     private $jobs;
     private $dnsPort;
     private $updater;
+    private $expiry;
 
-    public function __construct(Config $cfg, $dnsPort = 53, $updater = null)
+    public function __construct(Config $cfg, $dnsPort = 53, $updater = null, $expiry = null)
     {
         $this->cfg = $cfg;
         $this->reports = new Reports($cfg->dir('reports'));
         $this->jobs = new Reports($cfg->dir('jobs'));
         $this->dnsPort = $dnsPort;
+        $this->expiry = $expiry;
         $this->updater = $updater ?: new Updater($cfg->dir());
     }
 
@@ -82,6 +85,7 @@ class Handler
         $this->jobs->save($id, [
             'created' => time(),
             'types' => $types,
+            'expiry' => ($in['expiry'] ?? '') === '1',
             'ips' => $api->ips(),
             'accounts' => $accounts,
             'done' => 0,
@@ -100,7 +104,8 @@ class Handler
         $api = $this->api();
         $items = [];
         $wait = 0;
-        for ($n = 0; $job['done'] < $total && $n < self::STEP_ACCOUNTS && count($items) < self::STEP_DOMAINS; $n++) {
+        $limit = empty($job['expiry']) ? self::STEP_DOMAINS : self::STEP_DOMAINS_EXPIRY;
+        for ($n = 0; $job['done'] < $total && $n < self::STEP_ACCOUNTS && count($items) < $limit; $n++) {
             $acc = $job['accounts'][$job['done']];
             try {
                 $domains = $onlyMain
@@ -133,7 +138,8 @@ class Handler
             $checker = new Checker(
                 new Resolver($this->cfg->get('resolvers'), 2.0, $this->dnsPort),
                 $job['ips'],
-                $this->cfg->get('extra_ips')
+                $this->cfg->get('extra_ips'),
+                !empty($job['expiry']) ? ($this->expiry ?: new Expiry($this->cfg->dir('expiry.json'))) : null
             );
             $job['rows'] = array_merge($job['rows'], $checker->check($items));
         }
@@ -144,6 +150,7 @@ class Handler
         $report = [
             'created' => $job['created'],
             'types' => $job['types'],
+            'expiry' => !empty($job['expiry']),
             'summary' => Reports::summary($job['rows']),
             'rows' => $job['rows'],
         ];

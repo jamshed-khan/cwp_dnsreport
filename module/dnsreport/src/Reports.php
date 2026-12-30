@@ -80,7 +80,7 @@ class Reports
 
     public static function summary(array $rows)
     {
-        $s = ['total' => count($rows), 'ok' => 0, 'proxied' => 0, 'warning' => 0, 'error' => 0, 'unknown' => 0];
+        $s = ['total' => count($rows), 'ok' => 0, 'proxied' => 0, 'warning' => 0, 'error' => 0, 'expired' => 0, 'unknown' => 0];
         foreach ($rows as $r) {
             $s[$r['status']]++;
         }
@@ -97,12 +97,12 @@ class Reports
             }, $line);
             fputcsv($f, $line, ',', '"', '\\');
         };
-        $put(['Username', 'Reseller', 'Domain', 'Type', 'Account IP', 'A', 'AAAA', 'NS', 'MX', 'Status', 'Note']);
+        $put(['Username', 'Reseller', 'Domain', 'Type', 'Account IP', 'A', 'AAAA', 'NS', 'MX', 'Expires', 'Status', 'Note']);
         foreach ($report['rows'] as $r) {
             $put([
                 $r['username'], $r['reseller'], $r['domain'], $r['type'], $r['ip'],
                 implode(' ', $r['a']), implode(' ', $r['aaaa']), implode(' ', $r['ns']), implode(', ', $r['mx']),
-                $r['status'], $r['note'],
+                $r['expires'] ?? '', $r['status'], $r['note'],
             ]);
         }
         rewind($f);
