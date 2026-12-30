@@ -90,7 +90,7 @@ $rep = $post(['do' => 'report', 'id' => $r['report']])['report'];
 $by = array_column($rep['rows'], null, 'domain');
 check('deleted account skipped', isset($by['missing.test']), false);
 check('no account lost at rate limit', count($rep['rows']), 257);
-check('summary', $rep['summary'], ['total' => 257, 'ok' => 252, 'proxied' => 1, 'warning' => 3, 'error' => 1, 'unknown' => 0]);
+check('summary', $rep['summary'], ['total' => 257, 'ok' => 252, 'proxied' => 1, 'warning' => 3, 'error' => 1, 'expired' => 0, 'unknown' => 0]);
 foreach (['good.test' => 'ok', 'moved.test' => 'error', 'proxied.test' => 'proxied', 'second-ip.test' => 'warning', 'shop.good.test' => 'warning', 'v6.good.test' => 'warning', 'bulk7.test' => 'ok'] as $d => $st) {
     check("status of $d", $by[$d]['status'], $st);
 }
