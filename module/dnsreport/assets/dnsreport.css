@@ -46,8 +46,9 @@ background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,-apple
 #dnsreport .dr-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0 20px}
 #dnsreport .dr-choices label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0;cursor:pointer;font-weight:400}
 #dnsreport .dr-choices label:hover{border-color:#9dbcf3}
-#dnsreport .dr-choices input{accent-color:var(--blue);width:18px;height:18px;margin:2px 0 0;flex:none}
-#dnsreport .dr-choices b,#dnsreport .dr-choices small{display:block}
+#dnsreport .dr-choices input,#dnsreport .dr-opt input{accent-color:var(--blue);width:18px;height:18px;margin:2px 0 0;flex:none}
+#dnsreport .dr-choices b,#dnsreport .dr-choices small,#dnsreport .dr-opt b,#dnsreport .dr-opt small{display:block}
+#dnsreport .dr-opt{display:flex;gap:12px;align-items:flex-start;margin:0 0 22px;padding:0 17px;font-weight:400;cursor:pointer}
 #dnsreport small{color:var(--muted);font-size:13px}
 #dnsreport .dr-progress{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 #dnsreport .dr-bar{flex:1 1 220px;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
@@ -64,8 +65,9 @@ background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,-apple
 #dnsreport .s-proxied{background:#e5effd;color:#164f9f}
 #dnsreport .s-warning{background:#fdf0d2;color:#7d5200}
 #dnsreport .s-error{background:#fce4e6;color:#a01523}
+#dnsreport .s-expired{background:#efe5fd;color:#6420a3}
 #dnsreport .s-unknown{background:#e8ecf2;color:#475468}
-#dnsreport .dr-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+#dnsreport .dr-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-bottom:16px}
 #dnsreport .dr-filters button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--muted);font-size:13px;font-weight:600}
 #dnsreport .dr-filters button b{display:block;font-size:25px;line-height:1.2;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
 #dnsreport .dr-filters button:hover{border-color:#9dbcf3}
