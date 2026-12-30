@@ -1,0 +1,95 @@
+<div id="dnsreport">
+  <header class="dr-top">
+    <div class="dr-brand">
+      <span class="dr-logo" aria-hidden="true">DNS</span>
+      <div>
+        <h1><?php echo $t('TITLE'); ?></h1>
+        <p><?php echo $t('LEAD'); ?></p>
+      </div>
+    </div>
+    <nav class="dr-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="check"><?php echo $t('TAB_CHECK'); ?></button>
+      <button type="button" role="tab" data-tab="reports"><?php echo $t('TAB_REPORTS'); ?></button>
+      <button type="button" role="tab" data-tab="settings"><?php echo $t('TAB_SETTINGS'); ?></button>
+    </nav>
+  </header>
+
+  <div class="dr-msg" id="dr-msg" role="status" hidden></div>
+
+  <section data-view="check" hidden>
+    <div class="dr-card dr-connect" id="dr-connect" hidden>
+      <div>
+        <h2><?php echo $t('CONNECT_T'); ?></h2>
+        <p><?php echo $t('CONNECT_D'); ?></p>
+      </div>
+      <button type="button" class="dr-btn dr-red" data-go="settings"><?php echo $t('OPEN_SETTINGS'); ?></button>
+    </div>
+    <form class="dr-card" id="dr-form">
+      <h2><?php echo $t('WHAT'); ?></h2>
+      <div class="dr-choices">
+        <label><input type="checkbox" name="types[]" value="main" checked><span><b><?php echo $t('MAIN'); ?></b><small><?php echo $t('MAIN_D'); ?></small></span></label>
+        <label><input type="checkbox" name="types[]" value="addon" checked><span><b><?php echo $t('ADDON'); ?></b><small><?php echo $t('ADDON_D'); ?></small></span></label>
+        <label><input type="checkbox" name="types[]" value="subdomain"><span><b><?php echo $t('SUB'); ?></b><small><?php echo $t('SUB_D'); ?></small></span></label>
+      </div>
+      <button type="submit" class="dr-btn dr-red" id="dr-run"><?php echo $t('RUN'); ?></button>
+      <div class="dr-progress" id="dr-progress" hidden>
+        <div class="dr-bar"><i id="dr-fill"></i></div>
+        <span id="dr-ptext" aria-live="polite"></span>
+        <button type="button" class="dr-btn dr-line" id="dr-cancel"><?php echo $t('CANCEL'); ?></button>
+      </div>
+    </form>
+    <div class="dr-headrow">
+      <h2><?php echo $t('RECENT'); ?></h2>
+      <button type="button" class="dr-link" data-go="reports"><?php echo $t('ALL_REPORTS'); ?></button>
+    </div>
+    <div class="dr-card dr-flush"><div class="dr-list" id="dr-recent"></div></div>
+  </section>
+
+  <section data-view="reports" hidden>
+    <div class="dr-card dr-flush"><div class="dr-list" id="dr-all"></div></div>
+  </section>
+
+  <section data-view="report" hidden>
+    <button type="button" class="dr-link" data-go="reports">&lsaquo; <?php echo $t('BACK'); ?></button>
+    <div class="dr-headrow">
+      <h2 id="dr-rtitle"></h2>
+      <button type="button" class="dr-btn dr-line" id="dr-csv"><?php echo $t('CSV'); ?></button>
+    </div>
+    <div class="dr-filters" id="dr-filters"></div>
+    <div class="dr-card dr-flush">
+      <div class="dr-search"><input type="search" id="dr-q" placeholder="<?php echo $t('SEARCH'); ?>" aria-label="<?php echo $t('SEARCH'); ?>"></div>
+      <div class="dr-scroll">
+        <table>
+          <thead><tr><th>Status</th><th>Domain</th><th>Account</th><th>Account IP</th><th>Resolves to</th><th>Nameservers and mail</th></tr></thead>
+          <tbody id="dr-rows"></tbody>
+        </table>
+      </div>
+      <div class="dr-more"><button type="button" class="dr-btn dr-line" id="dr-more" hidden><?php echo $t('MORE'); ?></button></div>
+    </div>
+  </section>
+
+  <section data-view="settings" hidden>
+    <form id="dr-settings" autocomplete="off">
+      <div class="dr-card">
+        <h2><?php echo $t('API_T'); ?></h2>
+        <p><?php echo $t('API_D'); ?></p>
+        <div class="dr-grid">
+          <label class="dr-f"><span><?php echo $t('HOST'); ?></span><input name="host" required></label>
+          <label class="dr-f dr-short"><span><?php echo $t('PORT'); ?></span><input name="port" type="number" min="1" max="65535" required></label>
+        </div>
+        <label class="dr-f"><span><?php echo $t('TOKEN'); ?></span><input name="token" type="password" autocomplete="new-password" spellcheck="false"></label>
+      </div>
+      <div class="dr-card">
+        <h2><?php echo $t('DNS_T'); ?></h2>
+        <label class="dr-f"><span><?php echo $t('RESOLVERS'); ?></span><input name="resolvers" required><small><?php echo $t('RESOLVERS_D'); ?></small></label>
+        <label class="dr-f"><span><?php echo $t('EXTRA'); ?></span><input name="extra_ips"><small><?php echo $t('EXTRA_D'); ?></small></label>
+      </div>
+      <div class="dr-actions">
+        <button type="submit" class="dr-btn dr-red"><?php echo $t('SAVE'); ?></button>
+        <button type="button" class="dr-btn dr-line" id="dr-test"><?php echo $t('TEST'); ?></button>
+      </div>
+    </form>
+  </section>
+
+  <footer class="dr-foot">DNS Report <?php echo htmlspecialchars(\CwpDnsReport\Config::VERSION); ?></footer>
+</div>
