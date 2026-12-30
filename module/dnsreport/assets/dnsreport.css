@@ -1,0 +1,85 @@
+#dnsreport{--navy:#0b1d33;--navy2:#13304f;--nline:#1f3d61;--red:#c8202f;--red2:#a91a27;--blue:#1d5fbf;--bg:#f3f5f9;--line:#e1e7ef;--soft:#eef2f7;--text:#172233;--muted:#5d6b7e;
+background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:20px;border-radius:16px}
+#dnsreport *,#dnsreport *::before{box-sizing:border-box}
+#dnsreport [hidden]{display:none!important}
+#dnsreport h1,#dnsreport h2,#dnsreport p{margin:0;font-family:inherit;text-shadow:none}
+#dnsreport h2{font-size:19px;line-height:1.3;font-weight:700;color:var(--text);letter-spacing:-.01em}
+#dnsreport button{font-family:inherit;cursor:pointer}
+#dnsreport :focus-visible{outline:3px solid #7fb0f5;outline-offset:2px}
+#dnsreport .dr-top{background:radial-gradient(900px 380px at 88% -30%,#1b3f69 0%,rgba(11,29,51,0) 62%),var(--navy);border-radius:16px;padding:28px 28px 0;color:#fff}
+#dnsreport .dr-brand{display:flex;gap:16px;align-items:center}
+#dnsreport .dr-logo{flex:none;width:52px;height:52px;border-radius:12px;background:var(--red);display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+#dnsreport h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.025em;color:#fff}
+#dnsreport .dr-top p{color:#b7c6d9;margin-top:4px}
+#dnsreport .dr-tabs{display:flex;gap:4px;margin-top:24px;overflow-x:auto}
+#dnsreport .dr-tabs button{border:0;background:none;color:#c3d1e3;font-weight:600;font-size:14px;padding:11px 16px 13px;border-bottom:3px solid transparent;white-space:nowrap}
+#dnsreport .dr-tabs button:hover{color:#fff}
+#dnsreport .dr-tabs button[aria-selected=true]{color:#fff;border-color:var(--red)}
+#dnsreport .dr-tabs button:focus-visible{outline-offset:-3px}
+#dnsreport section{margin-top:20px}
+#dnsreport .dr-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}
+#dnsreport .dr-card>p,#dnsreport .dr-connect p{color:var(--muted);margin-top:6px;max-width:70ch}
+#dnsreport .dr-flush{padding:0;overflow:hidden}
+#dnsreport .dr-connect{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#dnsreport .dr-connect>div{flex:1 1 320px}
+#dnsreport .dr-btn{border-radius:11px;font-weight:700;font-size:14px;line-height:1.3;padding:11px 18px;border:1px solid transparent}
+#dnsreport .dr-red{background:var(--red);color:#fff}
+#dnsreport .dr-red:hover{background:var(--red2)}
+#dnsreport .dr-line{background:#fff;color:var(--text);border-color:#cbd5e2}
+#dnsreport .dr-line:hover{background:var(--soft)}
+#dnsreport .dr-btn:disabled{opacity:.55;cursor:default}
+#dnsreport .dr-link{border:0;background:none;color:var(--blue);font-weight:600;font-size:14px;padding:4px 0}
+#dnsreport .dr-link:hover{text-decoration:underline}
+#dnsreport .dr-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0 20px}
+#dnsreport .dr-choices label{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0;cursor:pointer;font-weight:400}
+#dnsreport .dr-choices label:hover{border-color:#b9c7d9}
+#dnsreport .dr-choices input{accent-color:var(--red);width:18px;height:18px;margin:2px 0 0;flex:none}
+#dnsreport .dr-choices b,#dnsreport .dr-choices small{display:block}
+#dnsreport small{color:var(--muted);font-size:13px}
+#dnsreport .dr-progress{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#dnsreport .dr-bar{flex:1 1 220px;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+#dnsreport .dr-bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:9px;transition:width .3s}
+#dnsreport .dr-headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 12px}
+#dnsreport .dr-item{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--soft)}
+#dnsreport .dr-item:first-child{border-top:0}
+#dnsreport .dr-item>div:first-child{flex:1 1 230px}
+#dnsreport .dr-item b,#dnsreport .dr-item small{display:block}
+#dnsreport .dr-empty{padding:28px 20px;color:var(--muted);text-align:center}
+#dnsreport .dr-pills{display:flex;gap:6px;flex-wrap:wrap}
+#dnsreport .dr-pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700;white-space:nowrap;line-height:1.5}
+#dnsreport .s-ok{background:#e0f5ea;color:#0c6b41}
+#dnsreport .s-proxied{background:#e5effd;color:#164f9f}
+#dnsreport .s-warning{background:#fdf0d2;color:#7d5200}
+#dnsreport .s-error{background:#fce4e6;color:#a01523}
+#dnsreport .s-unknown{background:#e8ecf2;color:#475468}
+#dnsreport .dr-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+#dnsreport .dr-filters button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--muted);font-size:13px;font-weight:600}
+#dnsreport .dr-filters button b{display:block;font-size:25px;line-height:1.2;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums}
+#dnsreport .dr-filters button:hover{border-color:#b9c7d9}
+#dnsreport .dr-filters button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);color:var(--text)}
+#dnsreport .dr-search{padding:14px 16px;border-bottom:1px solid var(--line)}
+#dnsreport input:not([type=checkbox]){display:block;width:100%;height:42px;border:1px solid #cbd5e2;border-radius:10px;padding:0 13px;font:inherit;color:var(--text);background:#fff;box-shadow:none;margin:0}
+#dnsreport .dr-search input{max-width:380px}
+#dnsreport .dr-scroll{overflow-x:auto}
+#dnsreport table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;margin:0}
+#dnsreport th{text-align:left;font-size:12.5px;font-weight:600;color:var(--muted);background:#f8fafc;padding:10px 16px;border:0;border-bottom:1px solid var(--line);white-space:nowrap}
+#dnsreport td{padding:13px 16px;border:0;border-bottom:1px solid var(--soft);vertical-align:top;color:var(--text)}
+#dnsreport tr:last-child td{border-bottom:0}
+#dnsreport td a{color:var(--blue);font-weight:600;text-decoration:none;word-break:break-word}
+#dnsreport td a:hover{text-decoration:underline}
+#dnsreport td small{display:block}
+#dnsreport .dr-mono{font-family:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
+#dnsreport .dr-more{text-align:center}
+#dnsreport .dr-more button{margin:14px}
+#dnsreport .dr-grid{display:flex;gap:16px;flex-wrap:wrap}
+#dnsreport .dr-grid .dr-f{flex:1 1 260px}
+#dnsreport .dr-grid .dr-short{flex:0 1 130px}
+#dnsreport .dr-f{display:block;margin:18px 0 0;font-weight:400;max-width:640px}
+#dnsreport .dr-f>span{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+#dnsreport .dr-f small{display:block;margin-top:6px}
+#dnsreport .dr-actions{display:flex;gap:10px;flex-wrap:wrap}
+#dnsreport .dr-msg{margin-top:16px;border-radius:12px;padding:13px 18px;font-weight:500;background:#e0f5ea;color:#0c5a37}
+#dnsreport .dr-msg.bad{background:#fce4e6;color:#8d1320}
+#dnsreport .dr-foot{color:var(--muted);font-size:13px;margin-top:20px;text-align:center;background:none;position:static}
+@media(max-width:600px){#dnsreport{padding:12px}#dnsreport .dr-top{padding:20px 18px 0}#dnsreport .dr-card:not(.dr-flush){padding:18px}#dnsreport h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){#dnsreport .dr-bar i{transition:none}}

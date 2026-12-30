@@ -1,0 +1,12 @@
+# Changelog
+
+## 2.0.0
+
+- Rewritten for CWP API v2. The module no longer reads the CWP database.
+- New design based on the CWP website.
+- DNS is checked against public resolvers, in parallel, instead of through `gethostbyname()`.
+- New AAAA, NS and MX records, Cloudflare detection, and warnings for partly wrong DNS.
+- Checks run in steps with progress, and respect the API rate limit.
+- Security: `downloadreport.php`, which served reports without a login, is gone. All actions need POST and a CSRF token. Reports and settings are stored in a root-only folder.
+- Removed the updater that ran `git pull` as root from the browser. Update with `git pull && bash install.sh`.
+- Removed Smarty and Bootstrap. The module has no dependencies.
