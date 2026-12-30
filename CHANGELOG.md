@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0
+
+- New "Update Available" button. It appears when GitHub has a newer version, shows what is new, and installs it after you confirm.
+- New "Check for updates" link at the bottom of the page.
+
 ## 2.1.1
 
 - The logo now sits to the left of the DNS Report title.

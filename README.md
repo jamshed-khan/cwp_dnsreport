@@ -44,6 +44,12 @@ The installer creates an API token with `accounts:read`, `domains:read` and `ser
 
 ## Update
 
+When GitHub has a newer version, an **Update Available** button appears in DNS Report. Click it, read what is new, and confirm. The module looks for updates every six hours; **Check for updates** at the bottom of the page looks right away.
+
+The button needs a copy installed with `git clone`, as shown above. If the repository is private, git on the server also needs saved credentials for root.
+
+To update from the shell instead:
+
 ```bash
 cd /usr/local/src/cwp_dnsreport
 git pull
@@ -63,13 +69,20 @@ bash uninstall.sh --purge  # deletes them too
 
 CWP stores the private IP for each account, while DNS has the public one. Add the public IP under **Settings → Extra IP addresses**.
 
+## Releasing a new version
+
+Raise `VERSION` in `module/dnsreport/src/Config.php`, add an entry to `CHANGELOG.md`, and push to `main`. Servers offer the update only when `VERSION` is higher than the installed one.
+
+Servers install whatever is on `main` as root, so protect the GitHub account with two-factor authentication.
+
 ## Development
 
 ```bash
 php tests/run.php
+php tests/updater.php   # as root, needs git
 ```
 
-The tests start a mock CWP API and a mock DNS server. They need PHP 7.2 or newer with curl, plus `openssl`.
+The first command starts a mock CWP API and a mock DNS server. The tests need PHP 7.2 or newer with curl, plus `openssl`.
 
 ## License
 

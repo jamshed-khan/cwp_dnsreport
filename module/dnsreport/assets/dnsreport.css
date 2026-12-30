@@ -13,6 +13,14 @@ background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,-apple
 #dnsreport .dr-logo{flex:none;display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px}
 #dnsreport .dr-logo:hover{border-color:#9dbcf3}
 #dnsreport .dr-logo img{display:block;height:60px;width:auto;border:0}
+#dnsreport .dr-update{flex:none;display:flex;align-items:center;gap:12px;text-align:left;border:0;border-radius:14px;padding:11px 20px 11px 16px;color:#fff;background:linear-gradient(135deg,#1e4fd0,#1e6cf0 55%,#0a7fd6);box-shadow:0 8px 20px rgba(30,108,240,.32);transition:transform .15s,box-shadow .15s}
+#dnsreport .dr-update:hover{transform:translateY(-1px);box-shadow:0 11px 26px rgba(30,108,240,.42)}
+#dnsreport .dr-update b,#dnsreport .dr-update small{display:block;color:#fff;line-height:1.35}
+#dnsreport .dr-update b{font-size:15px;font-weight:700}
+#dnsreport .dr-update small{font-size:12.5px}
+#dnsreport .dr-update:disabled{cursor:progress;transform:none;box-shadow:none}
+#dnsreport .dr-update:disabled svg{animation:dr-drop 1s ease-in-out infinite}
+@keyframes dr-drop{50%{transform:translateY(4px)}}
 #dnsreport .dr-hero{background:linear-gradient(#e3eeff,#f1f6ff);padding:26px 28px 0}
 #dnsreport h1{font-size:32px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--text)}
 #dnsreport .dr-hero p{color:var(--muted);font-size:16px;margin-top:6px}
@@ -85,6 +93,7 @@ background:var(--bg);color:var(--text);font:400 15px/1.55 Inter,system-ui,-apple
 #dnsreport .dr-actions{display:flex;gap:10px;flex-wrap:wrap}
 #dnsreport .dr-msg{margin-top:16px;border-radius:12px;padding:13px 18px;font-weight:500;background:#e0f5ea;color:#0c5a37}
 #dnsreport .dr-msg.bad{background:#fce4e6;color:#8d1320}
+#dnsreport .dr-foot .dr-link{font-size:13px}
 #dnsreport .dr-foot{color:var(--muted);font-size:13px;margin-top:20px;text-align:center;background:none;position:static}
 @media(max-width:600px){#dnsreport{padding:12px}#dnsreport .dr-logo img{height:48px}#dnsreport .dr-hero{padding:20px 18px 0}#dnsreport .dr-card:not(.dr-flush){padding:18px}#dnsreport h1{font-size:25px}}
-@media(prefers-reduced-motion:reduce){#dnsreport .dr-bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){#dnsreport .dr-bar i,#dnsreport .dr-update{transition:none}#dnsreport .dr-update:disabled svg{animation:none}}

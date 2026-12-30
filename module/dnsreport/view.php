@@ -9,6 +9,10 @@
           <h1><?php echo $t('TITLE'); ?></h1>
           <p><?php echo $t('LEAD'); ?></p>
         </div>
+        <button type="button" class="dr-update" id="dr-update" hidden>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
+          <span><b id="dr-utext"><?php echo $t('UPDATE'); ?></b><small id="dr-uver"></small></span>
+        </button>
       </div>
       <nav class="dr-tabs" role="tablist">
         <button type="button" role="tab" data-tab="check"><?php echo $t('TAB_CHECK'); ?></button>
@@ -95,5 +99,5 @@
     </form>
   </section>
 
-  <footer class="dr-foot">DNS Report <?php echo htmlspecialchars(\CwpDnsReport\Config::VERSION); ?></footer>
+  <footer class="dr-foot">DNS Report <?php echo htmlspecialchars(\CwpDnsReport\Config::VERSION); ?> &middot; <button type="button" class="dr-link" id="dr-ucheck"><?php echo $t('UPDATE_CHECK'); ?></button></footer>
 </div>

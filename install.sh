@@ -25,6 +25,9 @@ trap relock EXIT
 
 mkdir -p "$DATA/reports" "$DATA/jobs"
 chmod 700 "$DATA" "$DATA/reports" "$DATA/jobs"
+# The updater in the module pulls new versions into this folder.
+dirname "$SRC" > "$DATA/source"
+rm -f "$DATA/update.json"
 
 # Version 1.x: keep its reports, remove its files.
 if [ -d "$ADMIN/modules/dnsreport/reports" ]; then

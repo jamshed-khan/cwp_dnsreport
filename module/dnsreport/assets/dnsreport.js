@@ -198,6 +198,7 @@
   // --- settings -----------------------------------------------------------
   function fill(s) {
     var f = $('dr-settings');
+    boot.settings = s;
     ['host', 'port', 'resolvers', 'extra_ips'].forEach(function (k) { f.elements[k].value = s[k]; });
     f.elements.token.value = '';
     f.elements.token.placeholder = s.token_set ? 'Saved (' + s.token_hint + '). Leave empty to keep it.' : 'cwp2_…';
@@ -218,6 +219,44 @@
         (r.expires ? 'The token is valid until ' + date(r.expires) + '.' : 'The token has no end date.') +
         (r.owner && r.owner !== 'root' ? ' It belongs to the reseller ' + r.owner + ', so only that reseller’s accounts are checked.' : ''));
     }).catch(fail);
+  };
+
+  // --- updates ------------------------------------------------------------
+  var update = null;
+  function checkUpdate(force) {
+    return call({ do: 'update_check', force: force ? '1' : '0' }).then(function (r) {
+      update = r;
+      $('dr-update').hidden = !r.available;
+      $('dr-uver').textContent = 'Version ' + r.latest;
+      return r;
+    });
+  }
+  $('dr-ucheck').onclick = function () {
+    var b = this;
+    b.disabled = true;
+    msg('Checking GitHub…');
+    checkUpdate(true).then(function (r) {
+      if (r.error) msg(r.error, true);
+      else msg(r.available ? 'Version ' + r.latest + ' is available. Click Update Available to install it.' : 'You have the latest version.');
+    }).catch(fail).then(function () { b.disabled = false; });
+  };
+  $('dr-update').onclick = function () {
+    if (state.job) return msg('A DNS check is running. Update when it has finished.', true);
+    if (!confirm('Install version ' + update.latest + '?' + (update.changes ? '\n\nWhat is new:\n' + update.changes : ''))) return;
+    var b = this, label = $('dr-utext').textContent;
+    b.disabled = $('dr-run').disabled = true;
+    $('dr-utext').textContent = 'Updating…';
+    msg('');
+    call({ do: 'update_apply' }).then(function (r) {
+      $('dr-utext').textContent = 'Updated';
+      msg('Version ' + r.version + ' is installed. Reloading…');
+      setTimeout(function () { location.href = 'index.php?module=dnsreport'; }, 1500);
+    }).catch(function (e) {
+      b.disabled = false;
+      $('dr-run').disabled = !boot.settings.token_set;
+      $('dr-utext').textContent = label;
+      fail(e);
+    });
   };
 
   // --- start --------------------------------------------------------------
@@ -241,5 +280,8 @@
     if (!r) { inline = true; return call({ do: 'ping' }); }
     if (!r.ok) throw new Error(r.error);
     return r;
-  }).then(function (r) { setReports(r.reports); }).catch(fail);
+  }).then(function (r) {
+    setReports(r.reports);
+    checkUpdate(false).catch(function () {}); // quiet: only a click on the link reports problems
+  }).catch(fail);
 })();

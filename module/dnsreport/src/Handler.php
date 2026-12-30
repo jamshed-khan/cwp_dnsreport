@@ -12,13 +12,15 @@ class Handler
     private $reports;
     private $jobs;
     private $dnsPort;
+    private $updater;
 
-    public function __construct(Config $cfg, $dnsPort = 53)
+    public function __construct(Config $cfg, $dnsPort = 53, $updater = null)
     {
         $this->cfg = $cfg;
         $this->reports = new Reports($cfg->dir('reports'));
         $this->jobs = new Reports($cfg->dir('jobs'));
         $this->dnsPort = $dnsPort;
+        $this->updater = $updater ?: new Updater($cfg->dir());
     }
 
     /** @return array always has "ok" */
@@ -28,10 +30,13 @@ class Handler
             if ($method !== 'POST' || !is_string($in['csrf'] ?? null) || !hash_equals($this->cfg->csrf(), $in['csrf'])) {
                 throw new UserError('Your session has changed. Reload the page and try again.');
             }
-            $actions = ['ping', 'start', 'step', 'cancel', 'reports', 'report', 'csv', 'delete', 'settings', 'test'];
+            $actions = ['ping', 'start', 'step', 'cancel', 'reports', 'report', 'csv', 'delete', 'settings', 'test', 'update_check', 'update_apply'];
             $do = $in['do'] ?? '';
             if (!in_array($do, $actions, true)) {
                 throw new UserError('Unknown action.');
+            }
+            if (session_status() === PHP_SESSION_ACTIVE) {
+                session_write_close(); // a slow request must not block the rest of the panel
             }
             return ['ok' => true] + $this->$do($in);
         } catch (ApiError $e) {
@@ -179,6 +184,16 @@ class Handler
     {
         $this->cfg->update($in);
         return ['settings' => $this->cfg->publicView()];
+    }
+
+    private function update_check(array $in)
+    {
+        return $this->updater->check(($in['force'] ?? '') === '1');
+    }
+
+    private function update_apply(array $in)
+    {
+        return ['version' => $this->updater->apply()];
     }
 
     /** Checks the saved token and names any scope that is missing. */
